@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "megallama"
+version = "1.0.0"
+description = "MegaLlama — мультимодельный локальный AI-сервер: как Ollama, но с OpenAI- и Ollama-совместимым API, умной маршрутизацией, фолбэками, кэшем и RAG. Работает на телефонах (Termux) и компьютерах."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "namiq5", email = "namiq5@users.noreply.github.com" }]
+keywords = ["llm", "ollama", "openai-api", "local-ai", "android", "termux", "rag", "ai-server"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+megallama = "megallama.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/namiq5/megallama"
+Source = "https://github.com/namiq5/megallama"
+Issues = "https://github.com/namiq5/megallama/issues"
+
+[tool.setuptools.packages.find]
+include = ["megallama*"]
+
+[tool.setuptools.package-data]
+megallama = ["static/*.html", "static/*.svg", "static/*.webmanifest"]

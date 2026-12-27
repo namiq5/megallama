@@ -1,0 +1,25 @@
+{
+  "name": "MegaLlama — мультимодельный AI",
+  "short_name": "MegaLlama",
+  "description": "Как Ollama, но сильнее: много моделей, умный выбор, RAG, OpenAI/Ollama API.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Компиляция (быстрая проверка синтаксиса)
+        run: python -m compileall -q megallama tests
+
+      - name: Тесты (33 юнит- и HTTP-теста, без внешних зависимостей)
+        run: python -m unittest discover -s tests -v
+
+      - name: CLI smoke
+        run: |
+          python -m megallama --version
+          python -m megallama run demo "Сколько будет 2+2?"
+        shell: bash
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка Docker-образа
+        run: docker build -t megallama:ci .
+      - name: Проверка контейнера
+        run: |
+          docker run -d --name megallama-ci -p 11435:11435 megallama:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11435/health >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:11435/health
+          curl -fsS -X POST http://127.0.0.1:11435/v1/chat/completions \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"demo","messages":[{"role":"user","content":"2+2"}]}' | head -c 400
+          docker rm -f megallama-ci
