@@ -434,7 +434,10 @@ RAG-поток, метрики, CORS, HTML), авторизация по API-к�
 Внешние сети не нужны — используется встроенный demo-движок.
 
 CI (GitHub Actions) прогоняет тесты на Linux, macOS и Windows с Python 3.9, 3.11,
-3.13 и отдельно собирает Docker-образ.
+3.13 и отдельно собирает Docker-образ. Готовый workflow лежит в
+[`scripts/ci.yml`](scripts/ci.yml): чтобы активировать его в этом репозитории,
+скопируйте файл в `.github/workflows/ci.yml` и запушьте токеном со scope
+`workflow`.
 
 ---
 
